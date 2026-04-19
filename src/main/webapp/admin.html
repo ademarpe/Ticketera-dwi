@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración — Mesa de Partes Virtual</title>
+    <meta name="description" content="Panel administrativo para revisión y evaluación de expedientes en la Mesa de Partes Virtual de Aduanas del Perú.">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           DESIGN SYSTEM — TIQUETERA ADUANAS (Admin)
+           Bench: Facturactiva | PREMIUM_UX_GUIDE v2.0
+        ========================================================= */
+        :root {
+            --color-primary:       #D6FA3C;
+            --color-primary-dark:  #b8de15;
+            --color-primary-soft:  rgba(214,250,60,0.10);
+            --color-navy:          #001B3D;
+            --color-navy-mid:      #002a5e;
+
+            --color-bg:            #EFF1F5;
+            --color-surface:       #ffffff;
+            --color-border:        #E5E7EB;
+            --color-border-soft:   #F3F4F6;
+
+            --color-text:          #111827;
+            --color-text-sub:      #374151;
+            --color-text-muted:    #9CA3AF;
+
+            --color-success:       #10b981;
+            --color-success-bg:    #d1fae5;
+            --color-success-text:  #065f46;
+            --color-danger:        #ef4444;
+            --color-danger-bg:     #fee2e2;
+            --color-danger-text:   #991b1b;
+            --color-warning:       #f59e0b;
+            --color-warning-bg:    #fef3c7;
+            --color-warning-text:  #92400e;
+            --color-info:          #3b82f6;
+            --color-info-bg:       #dbeafe;
+            --color-info-text:     #1e40af;
+            --color-neutral-bg:    #E5E7EB;
+            --color-neutral-text:  #374151;
+
+            --font-base: 'Poppins', system-ui, sans-serif;
+
+            --radius-sm:   8px;
+            --radius-md:   12px;
+            --radius-lg:   20px;
+            --radius-xl:   24px;
+            --radius-pill: 99px;
+
+            --shadow-soft: 0 2px 12px rgba(0,0,0,0.05);
+            --shadow-md:   0 8px 30px rgba(0,0,0,0.09);
+
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-base);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Scrollbar premium ──────────────────────────────────── */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+        /* ── Animaciones ────────────────────────────────────────── */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* =========================================================
+           TOPBAR
+        ========================================================= */
+        .topbar {
+            position: sticky;
+            top: 0; z-index: 100;
+            height: var(--nav-height);
+            background: var(--color-navy);
+            display: flex; align-items: center;
+            padding: 0 32px; gap: 16px;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.28);
+        }
+        .topbar-brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; flex: 1;
+        }
+        .topbar-logo {
+            width: 34px; height: 34px;
+            background: var(--color-primary);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--color-navy);
+        }
+        .topbar-title    { font-size: 14px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+        .topbar-subtitle { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; text-transform: uppercase; }
+
+        .admin-role-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 12px;
+            background: rgba(214,250,60,0.12);
+            border: 1px solid rgba(214,250,60,0.25);
+            border-radius: var(--radius-pill);
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--color-primary);
+            text-transform: uppercase;
+        }
+        .admin-role-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            box-shadow: 0 0 6px var(--color-primary);
+        }
+
+        .topbar-right {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .user-chip {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.10);
+            padding: 5px 14px 5px 6px;
+            border-radius: var(--radius-pill);
+        }
+        .user-avatar {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--color-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+            color: var(--color-navy);
+        }
+        .user-name { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85); }
+
+        .btn-logout {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 14px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base); font-size: 12px; font-weight: 500;
+            color: rgba(255,255,255,0.6); cursor: pointer;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+        .btn-logout:hover { color: #fff; border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.06); }
+
+        /* =========================================================
+           LAYOUT
+        ========================================================= */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 36px 28px 80px;
+        }
+
+        /* ── KPI Cards ──────────────────────────────────────────── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+            animation: fadeSlideUp 0.4s ease both;
+        }
+        .kpi-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-soft);
+            display: flex; align-items: center; gap: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .kpi-icon {
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .kpi-icon--total   { background: rgba(0,27,61,0.07); color: var(--color-navy); }
+        .kpi-icon--pending { background: var(--color-info-bg); color: var(--color-info); }
+        .kpi-icon--ok      { background: var(--color-success-bg); color: var(--color-success); }
+        .kpi-icon--fix     { background: var(--color-danger-bg); color: var(--color-danger); }
+        .kpi-value { font-size: 26px; font-weight: 700; color: var(--color-text); letter-spacing: -0.03em; line-height: 1; }
+        .kpi-label { font-size: 11px; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+
+        /* ── Toolbar de la tabla ────────────────────────────────── */
+        .toolbar {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            animation: fadeSlideUp 0.45s ease both;
+        }
+        .toolbar-title {
+            font-size: 17px; font-weight: 700;
+            color: var(--color-text); letter-spacing: -0.02em;
+            flex: 1;
+        }
+        .toolbar-title span {
+            font-size: 12px; font-weight: 400;
+            color: var(--color-text-muted);
+            margin-left: 8px; letter-spacing: 0;
+        }
+
+        /* Input búsqueda DNI */
+        .search-wrap {
+            display: flex; align-items: center;
+            background: var(--color-surface);
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-pill);
+            padding: 8px 16px 8px 12px;
+            gap: 8px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            min-width: 240px;
+        }
+        .search-wrap:focus-within {
+            border-color: var(--color-navy);
+            box-shadow: 0 0 0 3px rgba(0,27,61,0.08);
+        }
+        .search-wrap svg { color: var(--color-text-muted); flex-shrink: 0; }
+        .search-wrap input {
+            flex: 1; border: none; outline: none;
+            font-family: var(--font-base);
+            font-size: 13px; font-weight: 400;
+            color: var(--color-text);
+            background: transparent;
+        }
+        .search-wrap input::placeholder { color: var(--color-text-muted); }
+
+        /* Botones de toolbar */
+        .btn-tool {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base);
+            font-size: 12px; font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .btn-tool--search {
+            background: var(--color-navy); color: var(--color-primary);
+            border: none;
+            box-shadow: 0 4px 14px rgba(0,27,61,0.20);
+        }
+        .btn-tool--search:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        .btn-tool--refresh {
+            background: var(--color-surface); color: var(--color-text-sub);
+            border: 1.5px solid var(--color-border);
+        }
+        .btn-tool--refresh:hover { border-color: var(--color-navy); color: var(--color-navy); background: rgba(0,27,61,0.04); }
+
+        /* ── Tarjeta / Tabla ────────────────────────────────────── */
+        .table-card {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            animation: fadeSlideUp 0.5s ease both;
+        }
+        .table-wrap { overflow-x: auto; }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            background: #F9FAFB;
+            font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            color: var(--color-text-muted);
+            padding: 13px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+            white-space: nowrap;
+        }
+        tbody tr {
+            border-bottom: 1px solid var(--color-border-soft);
+            transition: background 0.12s;
+        }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #FAFBFC; }
+        tbody td { padding: 14px 20px; font-size: 13px; color: var(--color-text-sub); vertical-align: middle; }
+
+        .cell-id    { font-size: 13px; font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
+        .cell-date  { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+        .cell-name  { font-size: 13px; font-weight: 500; color: var(--color-text); }
+        .cell-sub   { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+        .cell-asunto{ font-size: 13px; font-weight: 500; color: var(--color-text); max-width: 200px;
+                      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* ── Badges ─────────────────────────────────────────────── */
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .badge-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+        .badge--success { background: var(--color-success-bg); color: var(--color-success-text); }
+        .badge--success .badge-dot { background: var(--color-success); }
+        .badge--danger  { background: var(--color-danger-bg);  color: var(--color-danger-text); }
+        .badge--danger  .badge-dot { background: var(--color-danger); }
+        .badge--neutral { background: var(--color-neutral-bg); color: var(--color-neutral-text); }
+        .badge--neutral .badge-dot { background: #9CA3AF; }
+        .badge--info    { background: var(--color-info-bg);    color: var(--color-info-text); }
+        .badge--info    .badge-dot { background: var(--color-info); }
+        .badge--warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
+        .badge--warning .badge-dot { background: var(--color-warning); }
+
+        /* Urgencia */
+        .badge--urgencia-bajo    { background: #ecfdf5; color: #065f46; }
+        .badge--urgencia-medio   { background: #eff6ff; color: #1e40af; }
+        .badge--urgencia-alto    { background: var(--color-warning-bg); color: var(--color-warning-text); }
+        .badge--urgencia-critico { background: var(--color-danger-bg);  color: var(--color-danger-text); }
+
+        /* ── Botones de acción en tabla ─────────────────────────── */
+        .btn-action {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base);
+            font-size: 11px; font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .btn-action--evaluar {
+            background: var(--color-navy); color: var(--color-primary);
+            border: none;
+        }
+        .btn-action--evaluar:hover {
+            filter: brightness(1.2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(0,27,61,0.20);
+        }
+        .btn-action--done {
+            background: transparent; color: var(--color-text-muted);
+            border: 1.5px solid var(--color-border);
+            cursor: default;
+        }
+        .btn-action--revision {
+            background: var(--color-warning-bg); color: var(--color-warning-text);
+            border: 1.5px solid #fde68a;
+        }
+        .btn-action--revision:hover { background: #fde68a; transform: translateY(-1px); }
+
+        /* ── Loading Skeleton ───────────────────────────────────── */
+        .skeleton {
+            background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 6px;
+            height: 14px; width: 80%;
+        }
+        .skeleton--sm { height: 10px; width: 60%; margin-top: 5px; }
+
+        /* ── Empty / Error state ────────────────────────────────── */
+        .empty-state {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 72px 24px; text-align: center;
+        }
+        .empty-state-icon {
+            width: 60px; height: 60px; border-radius: 18px;
+            background: var(--color-bg);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px; color: #D1D5DB;
+        }
+        .empty-state h3 { font-size: 15px; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+        .empty-state p  { font-size: 13px; color: var(--color-text-muted); max-width: 280px; line-height: 1.6; }
+
+        /* Ver Docs tooltip-like popover */
+        .btn-docs {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base); font-size: 11px; font-weight: 500;
+            color: var(--color-info-text);
+            background: var(--color-info-bg);
+            border: 1.5px solid #bfdbfe;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-docs:hover { background: #bfdbfe; }
+
+        /* =========================================================
+           MODAL DE EVALUACIÓN
+        ========================================================= */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.2s ease both;
+        }
+        .modal {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            padding: 0;
+            width: 90%; max-width: 520px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+            overflow: hidden;
+            animation: fadeSlideUp 0.25s ease both;
+        }
+        .modal-header {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            padding: 28px 32px 20px;
+            border-bottom: 1px solid var(--color-border-soft);
+        }
+        .modal-title { font-size: 17px; font-weight: 700; color: var(--color-text); letter-spacing: -0.02em; }
+        .modal-sub   { font-size: 12px; color: var(--color-text-muted); margin-top: 3px; }
+        .modal-close {
+            background: none; border: none; cursor: pointer;
+            color: var(--color-text-muted); padding: 4px;
+            border-radius: 8px; line-height: 0;
+            transition: background 0.15s, color 0.15s;
+        }
+        .modal-close:hover { background: var(--color-bg); color: var(--color-text); }
+        .modal-body   { padding: 28px 32px; }
+        .modal-footer {
+            display: flex; gap: 8px; justify-content: flex-end;
+            padding: 20px 32px 28px;
+            border-top: 1px solid var(--color-border-soft);
+        }
+
+        /* Decision selector */
+        .decision-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-bottom: 24px;
+        }
+        .decision-card {
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: 6px; padding: 14px 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer; background: #FAFAFA;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .decision-card input[type="radio"] { display: none; }
+        .decision-card:has(input[type="radio"]:checked) { border-color: var(--color-navy); background: rgba(0,27,61,0.03); }
+        .decision-card--aprobar:has(input[type="radio"]:checked) { border-color: var(--color-success); background: var(--color-success-bg); }
+        .decision-card--rechazar:has(input[type="radio"]:checked) { border-color: var(--color-danger);  background: var(--color-danger-bg); }
+        .decision-label { font-size: 13px; font-weight: 600; color: var(--color-text); }
+        .decision-desc  { font-size: 11px; color: var(--color-text-muted); }
+        .decision-card--aprobar:has(input:checked) .decision-label { color: var(--color-success-text); }
+        .decision-card--rechazar:has(input:checked) .decision-label { color: var(--color-danger-text); }
+
+        /* Sección rechazo */
+        .seccion-rechazo {
+            display: none;
+            padding: 16px;
+            background: var(--color-danger-bg);
+            border: 1px solid #fca5a5;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            animation: fadeSlideUp 0.2s ease both;
+        }
+        .seccion-rechazo.visible { display: block; }
+        .seccion-rechazo-label { font-size: 11px; font-weight: 700; color: var(--color-danger-text); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+
+        /* Form components del modal */
+        .form-group { margin-bottom: 18px; }
+        .form-label {
+            display: block; margin-bottom: 7px;
+            font-size: 11px; font-weight: 600;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--color-text-sub);
+        }
+        .form-input, .form-select, .form-textarea {
+            width: 100%; font-family: var(--font-base);
+            font-size: 13px; font-weight: 400; color: var(--color-text);
+            background: #FAFAFA; border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-md); padding: 10px 14px;
+            outline: none; -webkit-appearance: none; appearance: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--color-navy);
+            box-shadow: 0 0 0 3px rgba(0,27,61,0.08);
+            background: #fff;
+        }
+        .form-textarea { resize: vertical; min-height: 88px; }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239CA3AF' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-color: #FAFAFA;
+            padding-right: 36px; cursor: pointer;
+        }
+
+        /* Botones del modal */
+        .btn-cta {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 24px;
+            background: var(--color-navy); color: var(--color-primary);
+            font-family: var(--font-base); font-size: 13px; font-weight: 700;
+            border: none; border-radius: var(--radius-pill); cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,27,61,0.25);
+            transition: filter 0.2s, transform 0.15s;
+        }
+        .btn-cta:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        .btn-cta:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base); font-size: 12px; font-weight: 500;
+            color: var(--color-text-sub); cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+        .btn-outline:hover { border-color: var(--color-navy); color: var(--color-navy); background: rgba(0,27,61,0.04); }
+
+        /* Mensaje inline */
+        .msg-box {
+            display: none; padding: 10px 16px;
+            border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+            margin-top: 14px; animation: fadeSlideUp 0.3s ease both;
+        }
+        .msg-box.error { background: var(--color-danger-bg); color: var(--color-danger-text); border: 1px solid #fca5a5; }
+        .msg-box.success { background: var(--color-success-bg); color: var(--color-success-text); border: 1px solid #6ee7b7; }
+        .msg-box.visible { display: block; }
+
+        /* ── Modal de Documentos ────────────────────────────────── */
+        .modal-docs .modal-body pre {
+            font-size: 13px; line-height: 1.7;
+            white-space: pre-wrap; word-break: break-all;
+            color: var(--color-text-sub);
+            background: var(--color-bg);
+            padding: 16px; border-radius: var(--radius-md);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 900px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .page-container { padding: 20px 12px 60px; }
+            .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .topbar { padding: 0 14px; }
+            .topbar-subtitle, .admin-role-badge { display: none; }
+            .toolbar { flex-direction: column; align-items: flex-start; }
+            .search-wrap { min-width: unset; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- =========================================================
+     TOPBAR
+========================================================= -->
+<nav class="topbar" role="navigation" aria-label="Navegación administrativa">
+    <a class="topbar-brand" href="#">
+        <div class="topbar-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+        </div>
+        <div>
+            <div class="topbar-title">Mesa de Partes Virtual</div>
+            <div class="topbar-subtitle">Panel de Administración</div>
+        </div>
+    </a>
+
+    <span class="admin-role-badge">Administrador</span>
+
+    <div class="topbar-right">
+        <div class="user-chip">
+            <div class="user-avatar" id="userInitial" aria-hidden="true">A</div>
+            <span class="user-name" id="bienvenida">Inspector</span>
+        </div>
+        <button class="btn-logout" onclick="cerrarSesion()" aria-label="Cerrar sesión">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Salir
+        </button>
+    </div>
+</nav>
+
+<!-- =========================================================
+     CONTENIDO PRINCIPAL
+========================================================= -->
+<main class="page-container" role="main">
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpiGrid" aria-label="Resumen de expedientes">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--total" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                </svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-total">—</div>
+                <div class="kpi-label">Total Expedientes</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--pending" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-enviados">—</div>
+                <div class="kpi-label">En Espera</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--ok" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-aprobados">—</div>
+                <div class="kpi-label">Aprobados</div>
+            </div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon--fix" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+            </div>
+            <div>
+                <div class="kpi-value" id="kpi-correcciones">—</div>
+                <div class="kpi-label">Requieren Corrección</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-title">
+            Expedientes Recibidos
+            <span id="resultado-label"></span>
+        </div>
+
+        <div class="search-wrap" role="search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="buscarDni" placeholder="Buscar por DNI (8 dígitos)..." maxlength="8"
+                   aria-label="Buscar expediente por DNI" inputmode="numeric"/>
+        </div>
+
+        <button class="btn-tool btn-tool--search" onclick="buscarPorDni()" id="btn-buscar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Buscar
+        </button>
+        <button class="btn-tool btn-tool--refresh" onclick="cargarTodosLosTickets()" aria-label="Actualizar lista de expedientes">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            Actualizar
+        </button>
+    </div>
+
+    <!-- Tabla de Tickets -->
+    <div class="table-card">
+        <div class="table-wrap">
+            <table aria-label="Tabla de expedientes recibidos">
+                <thead>
+                    <tr>
+                        <th scope="col">ID / Fecha</th>
+                        <th scope="col">Ciudadano</th>
+                        <th scope="col">Asunto</th>
+                        <th scope="col">Urgencia</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Documentos</th>
+                        <th scope="col" style="text-align:center;">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaTodosLosTickets"></tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<!-- =========================================================
+     MODAL DE EVALUACIÓN
+========================================================= -->
+<div class="modal-overlay" id="modalEvaluar" role="dialog" aria-modal="true" aria-labelledby="modal-eval-title">
+    <div class="modal" style="max-width: 540px;">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" id="modal-eval-title">Evaluar Expediente <span id="evaluarIdLabel" style="color:var(--color-primary);"></span></div>
+                <div class="modal-sub">Selecciona una decisión y redacta la resolución oficial.</div>
+            </div>
+            <button class="modal-close" onclick="cerrarModal('modalEvaluar')" aria-label="Cerrar modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="formEvaluar" novalidate>
+                <input type="hidden" id="evaluarId">
+
+                <!-- Elección de decisión tipo cards -->
+                <div class="decision-grid" role="radiogroup" aria-label="Decisión del revisor">
+                    <label class="decision-card decision-card--aprobar">
+                        <input type="radio" name="decisionAccion" id="accion-aprobar" value="APROBAR" required onchange="cambiarVistaRechazo()">
+                        <span class="decision-label">✓ Aprobar</span>
+                        <span class="decision-desc">El trámite cumple todos los requisitos.</span>
+                    </label>
+                    <label class="decision-card decision-card--rechazar">
+                        <input type="radio" name="decisionAccion" id="accion-rechazar" value="RECHAZAR" onchange="cambiarVistaRechazo()">
+                        <span class="decision-label">✗ Rechazar</span>
+                        <span class="decision-desc">Hay información incorrecta que requiere corrección.</span>
+                    </label>
+                </div>
+
+                <!-- Sección rechazo (condicional) -->
+                <div class="seccion-rechazo" id="seccionRechazo">
+                    <div class="seccion-rechazo-label">Campo a Corregir</div>
+                    <select class="form-select" id="evaluarCampoMalo">
+                        <option value="">— Seleccione el campo incorrecto —</option>
+                        <option value="dni">DNI / RUC</option>
+                        <option value="nombre_completo">Razón Social / Nombres</option>
+                        <option value="telefono">Teléfono de Contacto</option>
+                        <option value="asunto">Asunto del Trámite</option>
+                        <option value="descripcion_documentos">Documentos Adjuntos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="evaluarMensaje">Resolución Oficial</label>
+                    <textarea class="form-textarea" id="evaluarMensaje" rows="3" required
+                              placeholder="Redacta aquí la respuesta oficial que verá el ciudadano..."></textarea>
+                </div>
+
+                <div class="msg-box" id="msg-evaluar" role="alert" aria-live="polite"></div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="cerrarModal('modalEvaluar')">Cancelar</button>
+            <button type="submit" form="formEvaluar" class="btn-cta" id="btn-guardar-eval">
+                Guardar Evaluación
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Documentos -->
+<div class="modal-overlay modal-docs" id="modalDocs" role="dialog" aria-modal="true" aria-labelledby="modal-docs-title">
+    <div class="modal" style="max-width: 520px;">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" id="modal-docs-title">Documentos del Expediente</div>
+                <div class="modal-sub" id="modal-docs-sub">—</div>
+            </div>
+            <button class="modal-close" onclick="cerrarModal('modalDocs')" aria-label="Cerrar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <pre id="modal-docs-content" style="font-family:'Poppins',monospace; white-space:pre-wrap; word-break:break-all; font-size:13px; line-height:1.7; color:var(--color-text-sub); background:var(--color-bg); padding:16px; border-radius:12px;"></pre>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-outline" onclick="cerrarModal('modalDocs')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script>
+    const API_BASE     = "api";
+    const usuarioActual = localStorage.getItem('usuarioActual');
+    const rolActual     = localStorage.getItem('rolActual');
+
+    // Guardia de seguridad
+    if (!usuarioActual || rolActual !== 'SOPORTE') {
+        window.location.href = 'index.html';
+    }
+
+    document.getElementById('bienvenida').textContent = usuarioActual;
+    document.getElementById('userInitial').textContent = usuarioActual.charAt(0).toUpperCase();
+
+    let allTickets = [];
+
+    // ── Utilidades ─────────────────────────────────────────────
+    function showMsg(id, text, type = 'error') {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = `msg-box ${type} visible`;
+    }
+    function clearMsg(id) {
+        const el = document.getElementById(id);
+        el.className = 'msg-box'; el.textContent = '';
+    }
+
+    function cerrarSesion() { localStorage.clear(); window.location.href = 'index.html'; }
+
+    function cerrarModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+    // Cerrar modales al click en overlay
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    });
+
+    // ── Badge helpers ──────────────────────────────────────────
+    function getBadgeEstado(estado) {
+        const map = {
+            'SATISFACTORIO':        { cls: 'badge--success', label: 'Aprobado' },
+            'REQUIERE_MODIFICACION': { cls: 'badge--danger',  label: 'Corregir' },
+            'ENVIADO':              { cls: 'badge--info',     label: 'Enviado' },
+            'EN_REVISION':          { cls: 'badge--warning',  label: 'En revisión' },
+        };
+        return map[estado] || { cls: 'badge--neutral', label: estado };
+    }
+    function getBadgeUrgencia(u) {
+        const map = {
+            'BAJO':    { cls: 'badge--urgencia-bajo',    label: 'Bajo' },
+            'MEDIO':   { cls: 'badge--urgencia-medio',   label: 'Medio' },
+            'ALTO':    { cls: 'badge--urgencia-alto',    label: 'Alto' },
+            'CRITICO': { cls: 'badge--urgencia-critico', label: 'Crítico' },
+        };
+        return map[u] || { cls: 'badge--neutral', label: u };
+    }
+
+    // ── Actualizar KPIs ────────────────────────────────────────
+    function actualizarKpis(tickets) {
+        document.getElementById('kpi-total').textContent      = tickets.length;
+        document.getElementById('kpi-enviados').textContent   = tickets.filter(t => t.estado === 'ENVIADO' || t.estado === 'EN_REVISION').length;
+        document.getElementById('kpi-aprobados').textContent  = tickets.filter(t => t.estado === 'SATISFACTORIO').length;
+        document.getElementById('kpi-correcciones').textContent = tickets.filter(t => t.estado === 'REQUIERE_MODIFICACION').length;
+    }
+
+    // ── Cargar todos los tickets ───────────────────────────────
+    async function cargarTodosLosTickets() {
+        document.getElementById('buscarDni').value = '';
+        document.getElementById('resultado-label').textContent = '';
+        renderSkeleton();
+        try {
+            const res = await fetch(`${API_BASE}/tickets/todos`);
+            allTickets = await res.json();
+            actualizarKpis(allTickets);
+            renderizarTickets(allTickets);
+            document.getElementById('resultado-label').textContent = `${allTickets.length} expediente${allTickets.length !== 1 ? 's' : ''}`;
+        } catch {
+            renderError('Error de conexión con el servidor.');
+        }
+    }
+
+    // ── Buscar por DNI ─────────────────────────────────────────
+    async function buscarPorDni() {
+        const dni = document.getElementById('buscarDni').value.trim();
+        if (dni.length !== 8 || isNaN(dni)) {
+            document.getElementById('buscarDni').focus();
+            document.getElementById('buscarDni').style.borderColor = 'var(--color-danger)';
+            setTimeout(() => document.getElementById('buscarDni').style.borderColor = '', 2000);
+            return;
+        }
+        renderSkeleton();
+        try {
+            const res     = await fetch(`${API_BASE}/tickets/buscar-dni?dni=${dni}`);
+            const tickets = await res.json();
+            if (res.ok) {
+                actualizarKpis(tickets);
+                renderizarTickets(tickets);
+                document.getElementById('resultado-label').textContent =
+                    tickets.length > 0
+                        ? `${tickets.length} resultado${tickets.length !== 1 ? 's' : ''} para DNI ${dni}`
+                        : `Sin resultados para DNI ${dni}`;
+            } else {
+                renderError(tickets.error || 'DNI no válido.');
+                cargarTodosLosTickets();
+            }
+        } catch {
+            renderError('Error de conexión.');
+        }
+    }
+
+    // Buscar al presionar Enter
+    document.getElementById('buscarDni').addEventListener('keydown', e => { if (e.key === 'Enter') buscarPorDni(); });
+
+    // ── Renderizado de tabla ───────────────────────────────────
+    function renderSkeleton() {
+        const tbody = document.getElementById('tablaTodosLosTickets');
+        tbody.innerHTML = Array.from({length: 5}, () => `
+            <tr>${Array.from({length: 7}, () => `
+                <td><div class="skeleton"></div><div class="skeleton skeleton--sm"></div></td>`).join('')}
+            </tr>`).join('');
+    }
+
+    function renderError(msg) {
+        document.getElementById('tablaTodosLosTickets').innerHTML = `
+            <tr><td colspan="7">
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <h3>Ocurrió un error</h3>
+                    <p>${msg}</p>
+                </div>
+            </td></tr>`;
+    }
+
+    function renderizarTickets(tickets) {
+        const tbody = document.getElementById('tablaTodosLosTickets');
+        if (tickets.length === 0) {
+            tbody.innerHTML = `
+                <tr><td colspan="7">
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <h3>Sin expedientes</h3>
+                        <p>No se encontraron expedientes con ese criterio.</p>
+                    </div>
+                </td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = '';
+        tickets.forEach((t, i) => {
+            const est = getBadgeEstado(t.estado);
+            const urg = getBadgeUrgencia(t.nivelUrgencia);
+
+            let btnAccion;
+            if (t.estado === 'SATISFACTORIO') {
+                btnAccion = `<button class="btn-action btn-action--done" disabled aria-label="Expediente finalizado">Finalizado</button>`;
+            } else if (t.estado === 'REQUIERE_MODIFICACION') {
+                btnAccion = `<button class="btn-action btn-action--revision" onclick="abrirModal(${t.id})" aria-label="Evaluar expediente ${t.id}">Re-evaluar</button>`;
+            } else {
+                btnAccion = `<button class="btn-action btn-action--evaluar" onclick="abrirModal(${t.id})" aria-label="Evaluar expediente ${t.id}">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                        <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    Evaluar
+                </button>`;
+            }
+
+            const tr = document.createElement('tr');
+            tr.style.animationDelay = `${i * 30}ms`;
+            tr.innerHTML = `
+                <td>
+                    <div class="cell-id">#${t.id}</div>
+                    <div class="cell-date">${t.fechaCreacion || '—'}</div>
+                </td>
+                <td>
+                    <div class="cell-name">${t.nombreCompleto}</div>
+                    <div class="cell-sub">DNI: ${t.dni} · Tel: ${t.telefono}</div>
+                </td>
+                <td><div class="cell-asunto" title="${t.asunto}">${t.asunto}</div></td>
+                <td><span class="badge ${urg.cls}"><span class="badge-dot" aria-hidden="true"></span>${urg.label}</span></td>
+                <td><span class="badge ${est.cls}"><span class="badge-dot" aria-hidden="true"></span>${est.label}</span></td>
+                <td>
+                    <button class="btn-docs" onclick="verDocs(${t.id}, '${escapeJS(t.descripcionDocumentos)}')" aria-label="Ver documentos del expediente ${t.id}">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        Ver
+                    </button>
+                </td>
+                <td style="text-align:center;">${btnAccion}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function escapeJS(str) {
+        if (!str) return '';
+        return str.replace(/'/g, "\\'").replace(/\n/g, '\\n');
+    }
+
+    // ── Modal de Documentos ────────────────────────────────────
+    function verDocs(id, docs) {
+        document.getElementById('modal-docs-sub').textContent = `Expediente #${id}`;
+        document.getElementById('modal-docs-content').textContent = docs || 'Sin documentos adjuntos.';
+        document.getElementById('modalDocs').classList.add('open');
+    }
+
+    // ── Modal de Evaluación ────────────────────────────────────
+    function abrirModal(idTicket) {
+        document.getElementById('evaluarId').value      = idTicket;
+        document.getElementById('evaluarIdLabel').textContent = `#${idTicket}`;
+        document.getElementById('formEvaluar').reset();
+        cambiarVistaRechazo();
+        clearMsg('msg-evaluar');
+        document.getElementById('modalEvaluar').classList.add('open');
+    }
+
+    function cambiarVistaRechazo() {
+        const accion        = document.querySelector('input[name="decisionAccion"]:checked')?.value;
+        const seccion       = document.getElementById('seccionRechazo');
+        const campoSelect   = document.getElementById('evaluarCampoMalo');
+        const isRechazar    = accion === 'RECHAZAR';
+        seccion.classList.toggle('visible', isRechazar);
+        if (isRechazar) campoSelect.setAttribute('required', '');
+        else            campoSelect.removeAttribute('required');
+    }
+
+    document.getElementById('formEvaluar').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearMsg('msg-evaluar');
+
+        const accion = document.querySelector('input[name="decisionAccion"]:checked')?.value;
+        if (!accion) { showMsg('msg-evaluar', '✗ Selecciona una decisión.', 'error'); return; }
+
+        const campoMalo = document.getElementById('evaluarCampoMalo').value;
+        if (accion === 'RECHAZAR' && !campoMalo) {
+            showMsg('msg-evaluar', '✗ Selecciona el campo a corregir.', 'error'); return;
+        }
+
+        const btn = document.getElementById('btn-guardar-eval');
+        btn.disabled = true; btn.textContent = 'Guardando...';
+
+        const payload = {
+            idTicket: document.getElementById('evaluarId').value,
+            accion:   accion,
+            mensaje:  document.getElementById('evaluarMensaje').value,
+            campoMalo: campoMalo
+        };
+
+        try {
+            const res  = await fetch(`${API_BASE}/tickets/evaluar`, {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                cerrarModal('modalEvaluar');
+                cargarTodosLosTickets();
+            } else {
+                showMsg('msg-evaluar', '✗ ' + (data.error || 'Error al guardar.'), 'error');
+            }
+        } catch {
+            showMsg('msg-evaluar', '✗ Sin conexión con el servidor.', 'error');
+        } finally {
+            btn.disabled = false; btn.textContent = 'Guardar Evaluación';
+        }
+    });
+
+    // ── Init ───────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => { cargarTodosLosTickets(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Ciudadano — Mesa de Partes Virtual</title>
+    <meta name="description" content="Panel de ciudadano para gestión de trámites y expedientes en la Mesa de Partes Virtual de Aduanas del Perú.">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           DESIGN SYSTEM — TIQUETERA ADUANAS
+           Bench: Facturactiva | PREMIUM_UX_GUIDE v2.0
+        ========================================================= */
+        :root {
+            --color-primary:      #D6FA3C;
+            --color-primary-dark: #b8de15;
+            --color-primary-soft: rgba(214,250,60,0.10);
+            --color-navy:         #001B3D;
+            --color-navy-mid:     #002a5e;
+            --color-navy-light:   rgba(255,255,255,0.07);
+
+            --color-bg:           #F0F2F5;
+            --color-surface:      #ffffff;
+            --color-border:       #E5E7EB;
+            --color-border-soft:  #F3F4F6;
+
+            --color-text:         #111827;
+            --color-text-sub:     #374151;
+            --color-text-muted:   #9CA3AF;
+
+            --color-success:      #10b981;
+            --color-success-bg:   #d1fae5;
+            --color-success-text: #065f46;
+            --color-danger:       #ef4444;
+            --color-danger-bg:    #fee2e2;
+            --color-danger-text:  #991b1b;
+            --color-warning:      #f59e0b;
+            --color-warning-bg:   #fef3c7;
+            --color-warning-text: #92400e;
+            --color-neutral-bg:   #E5E7EB;
+            --color-neutral-text: #374151;
+
+            --font-base: 'Poppins', system-ui, sans-serif;
+
+            --radius-sm:   8px;
+            --radius-md:   12px;
+            --radius-lg:   20px;
+            --radius-xl:   24px;
+            --radius-pill: 99px;
+
+            --shadow-soft: 0 2px 12px rgba(0,0,0,0.05);
+            --shadow-md:   0 8px 30px rgba(0,0,0,0.08);
+            --shadow-nav:  0 1px 0 rgba(0,0,0,0.08);
+
+            --nav-height: 64px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-base);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Scrollbar premium ──────────────────────────────────── */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+        /* =========================================================
+           TOPBAR / NAV
+        ========================================================= */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-height);
+            background: var(--color-navy);
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            gap: 16px;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.25);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex: 1;
+        }
+        .topbar-logo {
+            width: 34px; height: 34px;
+            background: var(--color-primary);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .topbar-logo svg { color: var(--color-navy); }
+        .topbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+        .topbar-subtitle {
+            font-size: 10px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.40);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.10);
+            padding: 6px 14px 6px 8px;
+            border-radius: var(--radius-pill);
+        }
+        .user-avatar {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-navy);
+        }
+        .user-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            max-width: 120px;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .btn-logout {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 14px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base);
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: color 0.15s, border-color 0.15s, background 0.15s;
+        }
+        .btn-logout:hover {
+            color: #fff;
+            border-color: rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* =========================================================
+           LAYOUT PRINCIPAL
+        ========================================================= */
+        .page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ── Header de sección ──────────────────────────────────── */
+        .section-header {
+            margin-bottom: 28px;
+        }
+        .section-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+        .section-header p {
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+
+        /* =========================================================
+           TAB NAVIGATION (Pill estilo)
+        ========================================================= */
+        .tab-nav {
+            display: inline-flex;
+            gap: 4px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-pill);
+            padding: 4px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-soft);
+        }
+        .tab-nav-btn {
+            display: flex; align-items: center; gap: 7px;
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: transparent;
+            font-family: var(--font-base);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .tab-nav-btn.active {
+            background: var(--color-navy);
+            color: var(--color-primary);
+            font-weight: 600;
+            box-shadow: 0 2px 12px rgba(0,27,61,0.20);
+        }
+        .tab-nav-btn:hover:not(.active) {
+            color: var(--color-text);
+            background: var(--color-bg);
+        }
+        .tab-nav-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 700;
+            background: var(--color-primary-soft);
+            color: var(--color-text-muted);
+        }
+        .tab-nav-btn.active .tab-nav-num {
+            background: var(--color-primary);
+            color: var(--color-navy);
+        }
+
+        /* ── Panel content ──────────────────────────────────────── */
+        .tab-panel { display: none; }
+        .tab-panel.active {
+            display: block;
+            animation: fadeSlideUp 0.3s ease both;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           TARJETA PREMIUM
+        ========================================================= */
+        .card {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+        .card-body { padding: 32px; }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-bottom: 28px;
+        }
+
+        /* =========================================================
+           FORMULARIO DE NUEVO TICKET
+        ========================================================= */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-grid .full { grid-column: 1 / -1; }
+
+        .form-group { display: flex; flex-direction: column; }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--color-text-sub);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            font-family: var(--font-base);
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-text);
+            background: #FAFAFA;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            width: 100%;
+            -webkit-appearance: none; appearance: none;
+        }
+        .form-input::placeholder,
+        .form-textarea::placeholder { color: var(--color-text-muted); }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--color-navy);
+            box-shadow: 0 0 0 3px rgba(0,27,61,0.10);
+            background: #ffffff;
+        }
+        .form-textarea { resize: vertical; min-height: 100px; }
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239CA3AF' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-color: #FAFAFA;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+
+        /* Separador de sección del formulario */
+        .form-divider {
+            grid-column: 1 / -1;
+            height: 1px;
+            background: var(--color-border-soft);
+            margin: 4px 0;
+        }
+
+        /* ── Botón CTA principal ────────────────────────────────── */
+        .btn-cta {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px;
+            padding: 13px 32px;
+            background: var(--color-primary);
+            color: var(--color-navy);
+            font-family: var(--font-base);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            border: none;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(214,250,60,0.30);
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            margin-top: 8px;
+        }
+        .btn-cta:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(214,250,60,0.40);
+        }
+        .btn-cta:active { transform: translateY(0); }
+        .btn-cta:disabled {
+            opacity: 0.55; cursor: not-allowed;
+            transform: none; box-shadow: none;
+        }
+
+        /* Botón secundario (outlined) */
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--color-text-sub);
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+        .btn-outline:hover {
+            border-color: var(--color-navy);
+            color: var(--color-navy);
+            background: rgba(0,27,61,0.04);
+        }
+
+        /* Mensaje inline */
+        .msg-box {
+            display: none;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 16px;
+            animation: fadeSlideUp 0.3s ease both;
+        }
+        .msg-box.error { background: var(--color-danger-bg); color: var(--color-danger-text); border: 1px solid #fca5a5; }
+        .msg-box.success { background: var(--color-success-bg); color: var(--color-success-text); border: 1px solid #6ee7b7; }
+        .msg-box.visible { display: block; }
+
+        /* =========================================================
+           TABLA DE HISTORIAL
+        ========================================================= */
+        .table-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--color-border-soft);
+        }
+        .table-toolbar-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .table-toolbar-sub {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-top: 2px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead th {
+            background: #F9FAFB;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-text-muted);
+            padding: 12px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+            white-space: nowrap;
+        }
+        tbody tr {
+            border-bottom: 1px solid var(--color-border-soft);
+            transition: background 0.15s;
+        }
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: #FAFBFC; }
+        tbody td {
+            padding: 14px 20px;
+            font-size: 13px;
+            color: var(--color-text-sub);
+            vertical-align: middle;
+        }
+
+        /* ID / Fecha */
+        .cell-id { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
+        .cell-date { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
+
+        /* Asunto */
+        .cell-subject { font-weight: 500; color: var(--color-text); max-width: 220px; }
+
+        /* Mensaje truncado */
+        .cell-msg { font-size: 12px; color: var(--color-text-muted); max-width: 200px;
+                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* ── Badges de Estado ───────────────────────────────────── */
+        .badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+        .badge-dot {
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .badge--success { background: var(--color-success-bg); color: var(--color-success-text); }
+        .badge--success .badge-dot { background: var(--color-success); }
+        .badge--danger  { background: var(--color-danger-bg);  color: var(--color-danger-text); }
+        .badge--danger  .badge-dot { background: var(--color-danger); }
+        .badge--neutral { background: var(--color-neutral-bg); color: var(--color-neutral-text); }
+        .badge--neutral .badge-dot { background: #9CA3AF; }
+        .badge--warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
+        .badge--warning .badge-dot { background: var(--color-warning); }
+
+        /* ── Botón de Corregir (en tabla) ───────────────────────── */
+        .btn-fix {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 6px 14px;
+            background: var(--color-warning-bg);
+            color: #92400e;
+            border: 1.5px solid #fde68a;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-base);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-fix:hover {
+            background: #fde68a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245,158,11,0.25);
+        }
+
+        /* ── Empty State ────────────────────────────────────────── */
+        .empty-state {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 64px 24px;
+            text-align: center;
+        }
+        .empty-state-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            background: var(--color-bg);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px;
+            color: #D1D5DB;
+        }
+        .empty-state h3 {
+            font-size: 15px; font-weight: 600;
+            color: var(--color-text); margin-bottom: 6px;
+        }
+        .empty-state p {
+            font-size: 13px; color: var(--color-text-muted);
+            max-width: 280px; line-height: 1.6;
+        }
+
+        /* ── Loading skeleton ───────────────────────────────────── */
+        .skeleton {
+            background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 6px;
+            height: 14px;
+        }
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* =========================================================
+           MODAL DE CORRECCIÓN
+        ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.2s ease both;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal {
+            background: var(--color-surface);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            width: 90%; max-width: 460px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.20);
+            animation: modalIn 0.25s ease both;
+            position: relative;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .modal-header {
+            display: flex; align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .modal-title { font-size: 17px; font-weight: 600; color: var(--color-text); letter-spacing: -0.02em; }
+        .modal-sub   { font-size: 12px; color: var(--color-text-muted); margin-top: 4px; }
+        .modal-close {
+            background: none; border: none; cursor: pointer;
+            color: var(--color-text-muted); padding: 4px;
+            border-radius: 8px; transition: background 0.15s, color 0.15s;
+            line-height: 0;
+        }
+        .modal-close:hover { background: var(--color-bg); color: var(--color-text); }
+
+        .modal-highlight {
+            background: var(--color-warning-bg);
+            border: 1px solid #fde68a;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #92400e;
+            font-weight: 500;
+        }
+        .modal-highlight strong { font-weight: 700; }
+
+        .modal-footer {
+            display: flex; gap: 8px; justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 680px) {
+            .page-container { padding: 24px 16px 60px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .card-body { padding: 24px 20px; }
+            .topbar { padding: 0 16px; }
+            .topbar-subtitle { display: none; }
+            thead th:nth-child(4), td:nth-child(4) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- =========================================================
+     TOPBAR
+========================================================= -->
+<nav class="topbar" role="navigation" aria-label="Navegación principal">
+    <a class="topbar-brand" href="#" aria-label="Mesa de Partes Virtual">
+        <div class="topbar-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+        </div>
+        <div>
+            <div class="topbar-title">Mesa de Partes Virtual</div>
+            <div class="topbar-subtitle">Panel del Ciudadano</div>
+        </div>
+    </a>
+
+    <div class="topbar-user">
+        <div class="user-badge">
+            <div class="user-avatar" id="userInitial" aria-hidden="true">U</div>
+            <span class="user-name" id="bienvenida">Cargando...</span>
+        </div>
+        <button class="btn-logout" onclick="cerrarSesion()" aria-label="Cerrar sesión">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Salir
+        </button>
+    </div>
+</nav>
+
+<!-- =========================================================
+     CONTENIDO PRINCIPAL
+========================================================= -->
+<main class="page-container" role="main">
+
+    <div class="section-header">
+        <h1>Gestión de Expedientes</h1>
+        <p>Envía nuevos trámites y realiza un seguimiento del estado de tus expedientes.</p>
+    </div>
+
+    <!-- Tabs de navegación -->
+    <nav class="tab-nav" role="tablist" aria-label="Secciones del panel">
+        <button class="tab-nav-btn active" id="btn-nuevo" role="tab" aria-selected="true" aria-controls="panel-nuevo" onclick="switchTab('nuevo')">
+            <span class="tab-nav-num" aria-hidden="true">1</span>
+            Nuevo Trámite
+        </button>
+        <button class="tab-nav-btn" id="btn-historial" role="tab" aria-selected="false" aria-controls="panel-historial" onclick="switchTab('historial')">
+            <span class="tab-nav-num" aria-hidden="true">2</span>
+            Mis Expedientes
+        </button>
+    </nav>
+
+    <!-- ── Panel 1: Nuevo Ticket ────────────────────────────── -->
+    <div class="tab-panel active" id="panel-nuevo" role="tabpanel">
+        <div class="card">
+            <div class="card-body">
+                <div class="card-title">Ingreso de Nuevo Expediente</div>
+                <div class="card-subtitle">Completa los campos con exactitud. Todos son requeridos para procesar tu trámite.</div>
+
+                <form id="formNuevoTicket" novalidate>
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label class="form-label" for="dni">RUC / DNI</label>
+                            <input type="text" class="form-input" id="dni"
+                                   pattern="\d{8}" maxlength="8"
+                                   placeholder="8 dígitos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="nombreCompleto">Razón Social</label>
+                            <input type="text" class="form-input" id="nombreCompleto"
+                                   placeholder="Nombre completo o empresa" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="telefono">Teléfono de Contacto</label>
+                            <input type="text" class="form-input" id="telefono"
+                                   pattern="^9\d{8}$" maxlength="9"
+                                   placeholder="9XXXXXXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="urgencia">Nivel de Urgencia</label>
+                            <select class="form-select" id="urgencia" required>
+                                <option value="BAJO">BAJO — Consultas simples</option>
+                                <option value="MEDIO">MEDIO — Trámites regulares</option>
+                                <option value="ALTO">ALTO — Retención en Aduanas</option>
+                                <option value="CRITICO">CRÍTICO — Vencimiento inminente</option>
+                            </select>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-group full">
+                            <label class="form-label" for="asunto">Asunto / Título del Trámite</label>
+                            <input type="text" class="form-input" id="asunto"
+                                   placeholder="Describe brevemente el motivo de tu trámite" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label class="form-label" for="documentos">Documentos Adjuntos</label>
+                            <textarea class="form-textarea" id="documentos" rows="4"
+                                      placeholder="Pega aquí los enlaces de Google Drive u otros repositorios..." required></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="msg-box" id="msg-nuevo" role="alert" aria-live="polite"></div>
+
+                    <div style="margin-top: 24px;">
+                        <button type="submit" class="btn-cta" id="btn-enviar">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            Enviar a Revisión
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Panel 2: Historial ────────────────────────────────── -->
+    <div class="tab-panel" id="panel-historial" role="tabpanel">
+        <div class="card">
+            <div class="table-toolbar">
+                <div>
+                    <div class="table-toolbar-title">Historial de Mis Expedientes</div>
+                    <div class="table-toolbar-sub" id="ticket-count">—</div>
+                </div>
+                <button class="btn-outline" onclick="cargarMisTickets()" aria-label="Actualizar lista de expedientes">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Actualizar
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table aria-label="Historial de expedientes">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID / Fecha</th>
+                            <th scope="col">Asunto</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Respuesta de Aduanas</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaMisTickets">
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <div class="empty-state-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                                        </svg>
+                                    </div>
+                                    <h3>Sin expedientes aún</h3>
+                                    <p>Abre el primer panel para crear tu trámite y aparecerá aquí.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- =========================================================
+     MODAL DE CORRECCIÓN
+========================================================= -->
+<div class="modal-overlay" id="modalCorrecion" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <div class="modal-title" id="modal-title">Corrección del Expediente</div>
+                <div class="modal-sub" id="modal-sub">—</div>
+            </div>
+            <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div class="modal-highlight" id="modal-highlight">
+            Aduanas ha solicitado la corrección del campo <strong id="campo-label">—</strong>.
+        </div>
+
+        <form id="formCorreccion" novalidate>
+            <input type="hidden" id="correccion-id">
+            <input type="hidden" id="correccion-campo">
+
+            <div class="form-group">
+                <label class="form-label" for="correccion-valor">Nuevo valor para <span id="correccion-campo-label">—</span></label>
+                <input type="text" class="form-input" id="correccion-valor" required placeholder="Ingresa el valor corregido">
+            </div>
+
+            <div class="msg-box" id="msg-correccion" role="alert" aria-live="polite"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-outline" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit" class="btn-cta" id="btn-enviar-correccion" style="width:auto; margin-top:0;">
+                    Guardar Corrección
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+<script>
+    const API_BASE = "api";
+    const usuarioActual = localStorage.getItem('usuarioActual');
+    const rolActual     = localStorage.getItem('rolActual');
+
+    // Guardia de seguridad
+    if (!usuarioActual || rolActual !== 'USUARIO') {
+        window.location.href = 'index.html';
+    }
+
+    // Configurar el topbar con datos del usuario
+    document.getElementById('bienvenida').textContent = usuarioActual;
+    document.getElementById('userInitial').textContent = usuarioActual.charAt(0).toUpperCase();
+
+    // ── Tab switching ──────────────────────────────────────────
+    function switchTab(tab) {
+        const map = { nuevo: 'panel-nuevo', historial: 'panel-historial' };
+        const btn = { nuevo: 'btn-nuevo',   historial: 'btn-historial' };
+
+        Object.keys(map).forEach(k => {
+            const isActive = k === tab;
+            document.getElementById(map[k]).classList.toggle('active', isActive);
+            const b = document.getElementById(btn[k]);
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-selected', isActive);
+        });
+
+        if (tab === 'historial') cargarMisTickets();
+    }
+
+    // ── Mensajes inline ────────────────────────────────────────
+    function showMsg(id, text, type = 'error') {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = `msg-box ${type} visible`;
+    }
+    function clearMsg(id) {
+        const el = document.getElementById(id);
+        el.className = 'msg-box';
+        el.textContent = '';
+    }
+
+    // ── Crear Ticket ──────────────────────────────────────────
+    document.getElementById('formNuevoTicket').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearMsg('msg-nuevo');
+        const btn = document.getElementById('btn-enviar');
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+
+        const ticket = {
+            usuarioCreador:        usuarioActual,
+            dni:                   document.getElementById('dni').value,
+            nombreCompleto:        document.getElementById('nombreCompleto').value,
+            telefono:              document.getElementById('telefono').value,
+            asunto:                document.getElementById('asunto').value,
+            descripcionDocumentos: document.getElementById('documentos').value,
+            urgencia:              document.getElementById('urgencia').value
+        };
+
+        try {
+            const res  = await fetch(`${API_BASE}/tickets/crear`, {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(ticket)
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                showMsg('msg-nuevo', `✓ Trámite enviado. N.° de seguimiento: #${data.id}`, 'success');
+                document.getElementById('formNuevoTicket').reset();
+            } else {
+                showMsg('msg-nuevo', '✗ ' + (data.error || 'Error al enviar el trámite.'), 'error');
+            }
+        } catch {
+            showMsg('msg-nuevo', '✗ Sin conexión con el servidor.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = `
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                Enviar a Revisión`;
+        }
+    });
+
+    // ── Cargar Historial ───────────────────────────────────────
+    async function cargarMisTickets() {
+        const tbody = document.getElementById('tablaMisTickets');
+        // Skeletons de carga
+        tbody.innerHTML = [1,2,3].map(() => `
+            <tr>
+                ${[1,2,3,4,5].map(() => `<td><div class="skeleton"></div></td>`).join('')}
+            </tr>`).join('');
+
+        try {
+            const res     = await fetch(`${API_BASE}/tickets/mis-tickets?usuario=${encodeURIComponent(usuarioActual)}`);
+            const tickets = await res.json();
+            tbody.innerHTML = '';
+
+            const countEl = document.getElementById('ticket-count');
+
+            if (tickets.length === 0) {
+                countEl.textContent = '0 expedientes encontrados';
+                tbody.innerHTML = `
+                    <tr><td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <h3>Sin expedientes aún</h3>
+                            <p>Abre la pestaña "Nuevo Trámite" para registrar tu primer expediente.</p>
+                        </div>
+                    </td></tr>`;
+                return;
+            }
+
+            countEl.textContent = `${tickets.length} expediente${tickets.length !== 1 ? 's' : ''} encontrado${tickets.length !== 1 ? 's' : ''}`;
+
+            tickets.forEach((t, i) => {
+                const badge = getBadge(t.estado);
+                const accion = t.estado === 'REQUIERE_MODIFICACION'
+                    ? `<button class="btn-fix" onclick="abrirModal(${t.id}, '${t.campoACorregir}')">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            Corregir ${t.campoACorregir ? t.campoACorregir.toUpperCase() : ''}
+                       </button>`
+                    : `<span style="font-size:12px; color:var(--color-text-muted);">—</span>`;
+
+                const fila = document.createElement('tr');
+                fila.style.animationDelay = `${i * 40}ms`;
+                fila.innerHTML = `
+                    <td>
+                        <div class="cell-id">#${t.id}</div>
+                        <div class="cell-date">${t.fechaCreacion || '—'}</div>
+                    </td>
+                    <td><div class="cell-subject">${t.asunto}</div></td>
+                    <td><span class="badge ${badge.cls}"><span class="badge-dot" aria-hidden="true"></span>${badge.label}</span></td>
+                    <td><div class="cell-msg" title="${t.respuestaSunat || ''}">${t.respuestaSunat || '—'}</div></td>
+                    <td>${accion}</td>
+                `;
+                tbody.appendChild(fila);
+            });
+
+        } catch {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--color-text-muted);">Error al cargar los expedientes.</td></tr>`;
+        }
+    }
+
+    function getBadge(estado) {
+        const map = {
+            'SATISFACTORIO':       { cls: 'badge--success', label: 'Aprobado' },
+            'REQUIERE_MODIFICACION':{ cls: 'badge--danger',  label: 'Requiere corrección' },
+            'ENVIADO':             { cls: 'badge--neutral',  label: 'Enviado' },
+            'EN_REVISION':         { cls: 'badge--warning',  label: 'En revisión' },
+        };
+        return map[estado] || { cls: 'badge--neutral', label: estado };
+    }
+
+    // ── Modal de Corrección ────────────────────────────────────
+    function abrirModal(idTicket, campoMalo) {
+        document.getElementById('correccion-id').value     = idTicket;
+        document.getElementById('correccion-campo').value  = campoMalo;
+        document.getElementById('correccion-valor').value  = '';
+        document.getElementById('modal-sub').textContent   = `Expediente #${idTicket}`;
+        const campo = campoMalo ? campoMalo.toUpperCase().replace('_', ' ') : 'CAMPO';
+        document.getElementById('campo-label').textContent = campo;
+        document.getElementById('correccion-campo-label').textContent = campo;
+        clearMsg('msg-correccion');
+        document.getElementById('modalCorrecion').classList.add('open');
+        setTimeout(() => document.getElementById('correccion-valor').focus(), 100);
+    }
+
+    function cerrarModal() {
+        document.getElementById('modalCorrecion').classList.remove('open');
+    }
+
+    // Cerrar modal al hacer click en el overlay
+    document.getElementById('modalCorrecion').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalCorrecion')) cerrarModal();
+    });
+
+    // Enviar corrección
+    document.getElementById('formCorreccion').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearMsg('msg-correccion');
+        const btn = document.getElementById('btn-enviar-correccion');
+        btn.disabled = true;
+        btn.textContent = 'Guardando...';
+
+        const payload = {
+            idTicket:       document.getElementById('correccion-id').value,
+            campoACorregir: document.getElementById('correccion-campo').value,
+            nuevoValor:     document.getElementById('correccion-valor').value.trim()
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/tickets/corregir`, {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+                cerrarModal();
+                switchTab('historial');
+            } else {
+                showMsg('msg-correccion', '✗ ' + (data.error || 'Error al corregir.'), 'error');
+            }
+        } catch {
+            showMsg('msg-correccion', '✗ Sin conexión con el servidor.', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Guardar Corrección';
+        }
+    });
+
+    // ── Cerrar Sesión ──────────────────────────────────────────
+    function cerrarSesion() {
+        localStorage.clear();
+        window.location.href = 'index.html';
+    }
+</script>
+</body>
+</html>
